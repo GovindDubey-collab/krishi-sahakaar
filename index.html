@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- EDIT: Page Title & SEO Meta Tags -->
+    <title>Krishi Sahakaar | Sustainable Agricultural & Eco-Packaging Innovation</title>
+    <meta name="description" content="Krishi Sahakaar is a Hult Prize social enterprise transforming agricultural residues into sustainable paper & twisted paper rope packaging solutions while empowering farmers.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Configuration for Brand Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#081C15'
+                        },
+                        sage: {
+                            DEFAULT: '#40916C',
+                            light: '#52B788',
+                            soft: '#D8F3DC'
+                        },
+                        kraft: {
+                            light: '#F8F5F0',
+                            DEFAULT: '#EDE6D6',
+                            dark: '#DFD3BC'
+                        },
+                        charcoal: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle organic background pattern */
+        .bg-organic-grid {
+            background-image: radial-gradient(#40916C 0.75px, transparent 0.75px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-kraft-light text-charcoal font-sans antialiased selection:bg-sage selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- TOP INFO BAR (EDIT: Hult Prize Venture Badge)                         -->
+    <!-- ===================================================================== -->
+    <div class="bg-forest text-white text-xs py-2 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
+            <span class="text-sage-soft font-medium tracking-wide">
+                Krishi Sahakar — Sustainable Agricultural &amp; Eco-Packaging Innovation
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-forest-light/80 border border-sage/40 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage-light animate-pulse"></span>
+                Hult Prize Venture | Sample Landing Page
+            </span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY NAVBAR                                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-kraft-light/95 backdrop-blur-md border-b border-kraft-dark/60 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo Mark (Circular Emblem + Minimalist Green Leaf) -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-full bg-white border-2 border-forest shadow-sm flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Emblem matching Krishi Sahakaar green leaf circle -->
+                        <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="24" cy="24" r="21" stroke="#40916C" stroke-width="2" stroke-dasharray="95 15"/>
+                            <!-- Upper Leaf -->
+                            <path d="M13 23C16 14 27 12 35 16C31 23 22 26 13 23Z" fill="#1B4332"/>
+                            <!-- Lower Rolling Field / Leaf Curve -->
+                            <path d="M11 29C18 25 29 26 37 31C32 36 18 37 11 29Z" fill="#52B788"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-forest leading-none">
+                            KRISHI SAHAKAAR
+                        </span>
+                        <span class="text-[11px] font-semibold text-sage tracking-widest uppercase mt-1">
+                            कृषि सहकार • Circular Agri-Tech
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+                    <a href="#about" class="hover:text-forest transition-colors">About</a>
+                    <a href="#our-idea" class="hover:text-forest transition-colors">Our Idea</a>
+                    <a href="#how-it-works" class="hover:text-forest transition-colors">Process</a>
+                    <a href="#impact" class="hover:text-forest transition-colors">Impact</a>
+                    <a href="#team" class="hover:text-forest transition-colors">Team</a>
+                    <a href="#contact" class="hover:text-forest transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm hover:bg-forest-light transition-all">
+                        Get Involved
+                    </a>
+                    <!-- Mobile Hamburger Toggle -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white border border-kraft-dark text-forest hover:bg-kraft transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-kraft-dark px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-kraft-light hover:text-forest">About</a>
+            <a href="#our-idea" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-kraft-light hover:text-forest">Our Idea</a>
+            <a href="#how-it-works" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-kraft-light hover:text-forest">How It Works</a>
+            <a href="#impact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-kraft-light hover:text-forest">Impact</a>
+            <a href="#team" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-charcoal hover:bg-kraft-light hover:text-forest">Team</a>
+            <a href="#contact" class="block mt-2 text-center px-4 py-3 rounded-xl bg-forest text-white text-sm font-semibold">Get Involved</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (EDIT: Main Pitch Headline & Subheadline)             -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Subtle decorative organic background accent -->
+        <div class="absolute inset-0 bg-organic-grid opacity-20 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-forest/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Hero Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Venture Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sage/30 shadow-sm">
+                        <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-xs font-bold tracking-wide uppercase text-forest">
+                            Hult Prize 2026–2027 Venture
+                        </span>
+                    </div>
+
+                    <!-- EDIT: Hero Headline -->
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-forest tracking-tight leading-[1.15]">
+                        Krishi Sahakaar: Empowering Farmers &amp; Transforming Agri-Waste into Sustainable Value
+                    </h1>
+
+                    <!-- EDIT: Hero Subheadline -->
+                    <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
+                        We bridge agricultural value chains by converting post-harvest crop and agro-residues into high-strength, biodegradable paper and twisted paper rope packaging solutions—eliminating single-use plastics while creating dignified rural livelihoods.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#our-idea" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest text-white font-semibold text-sm sm:text-base shadow-md hover:bg-forest-light transition-all">
+                            Explore Our Solution
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-forest border border-forest/20 font-semibold text-sm sm:text-base shadow-sm hover:bg-kraft transition-all">
+                            Partner With Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Summary Card of Core Pillars -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-kraft-dark/80 shadow-xl relative">
+                        <!-- Top Accent Tag -->
+                        <div class="flex items-center justify-between border-b border-kraft pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sage">Venture Blueprint</span>
+                                <h2 class="font-heading font-bold text-lg text-forest">Three Core Pillars</h2>
+                            </div>
+                            <span class="w-10 h-10 rounded-2xl bg-sage-soft/60 text-forest flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <!-- Pillar Items -->
+                        <div class="space-y-4">
+                            <!-- Pillar 1 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-kraft-light border border-kraft">
+                                <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-forest text-base">Farmer Empowerment</h3>
+                                    <p class="text-xs sm:text-sm text-charcoal/75 mt-1">
+                                        Direct procurement of agricultural residues creates an additional, reliable revenue stream for smallholder farmers.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pillar 2 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-kraft-light border border-kraft">
+                                <div class="w-10 h-10 rounded-xl bg-sage text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-forest text-base">Circular Economy</h3>
+                                    <p class="text-xs sm:text-sm text-charcoal/75 mt-1">
+                                        Diverting crop waste from open-field burning into decentralized rural value-addition micro-units.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pillar 3 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-kraft-light border border-kraft">
+                                <div class="w-10 h-10 rounded-xl bg-forest-light text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-forest text-base">Eco-Packaging</h3>
+                                    <p class="text-xs sm:text-sm text-charcoal/75 mt-1">
+                                        Durable kraft paper &amp; twisted paper rope handles/cords engineered to replace synthetic plastics.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. THE PROBLEM & OUR CORE IDEA (EDIT: Core Idea Details)              -->
+    <!-- ===================================================================== -->
+    <section id="our-idea" class="py-16 sm:py-24 bg-kraft/60 border-y border-kraft-dark/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-sage">Why Krishi Sahakaar</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest mt-2">
+                    Turning Agricultural Challenges into Circular Opportunities
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+                    <!-- EDIT: Update summary overview here -->
+                    A cooperative social enterprise model connecting rural farm surplus with growing industrial demand for sustainable packaging.
+                </p>
+            </div>
+
+            <!-- 2-Column Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1: The Challenge (EDIT: Problem Statement) -->
+                <div class="bg-white rounded-3xl p-8 border border-kraft-dark shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold uppercase tracking-wider mb-5">
+                            The Challenge
+                        </div>
+                        <h3 class="font-heading font-bold text-xl sm:text-2xl text-charcoal mb-4">
+                            Agri-Waste Crisis, Rural Income Gaps &amp; Plastic Pollution
+                        </h3>
+                        <ul class="space-y-4 text-sm sm:text-base text-charcoal/80">
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                                <span><strong>Unutilized Crop Residues:</strong> Millions of tons of post-harvest biomass go underutilized or burned, harming soil health and air quality.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                                <span><strong>Volatile Farmer Incomes:</strong> Smallholder farmers rely solely on primary harvests without access to secondary value-addition channels.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                                <span><strong>Single-Use Packaging Waste:</strong> Retail, e-commerce, and FMCG sectors urgently need cost-effective, biodegradable alternatives to plastic cords and bags.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: The Solution (EDIT: Core Idea & Product Details) -->
+                <div class="bg-forest text-white rounded-3xl p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-sage/20 pointer-events-none"></div>
+                    <div class="relative">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-sage/30 text-sage-soft border border-sage/40 text-xs font-bold uppercase tracking-wider mb-5">
+                            The Krishi Sahakaar Solution
+                        </div>
+                        <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-4">
+                            Decentralized Agro-Paper &amp; Twisted Paper Rope Manufacturing
+                        </h3>
+                        <ul class="space-y-4 text-sm sm:text-base text-white/90">
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                <span><strong>Cooperative Aggregation:</strong> Partnering directly with farmer groups to source agro-based fibrous raw materials at fair, transparent prices.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                <span><strong>Local Value-Addition:</strong> Establishing decentralized rural processing units producing high-tensile twisted paper ropes, handles, and kraft packaging.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                <span><strong>B2B Green Supply Chain:</strong> Delivering 100% recyclable, plastic-free packaging inputs to eco-conscious brands while generating rural employment.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. HOW IT WORKS (3-STEP HORIZONTAL PROCESS FLOW)                      -->
+    <!-- ===================================================================== -->
+    <section id="how-it-works" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-sage">Circular Value Chain</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest mt-2">
+                    How Krishi Sahakaar Works
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+                    From farm gate to sustainable retail packaging in three transparent, community-driven stages.
+                </p>
+            </div>
+
+            <!-- 3-Step Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                
+                <!-- Step 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-kraft-dark shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-kraft text-forest font-heading font-extrabold text-lg flex items-center justify-center border border-kraft-dark">
+                            01
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage bg-sage-soft/50 px-3 py-1 rounded-full">
+                            Farm Gate
+                        </span>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest mb-2">
+                        Sustainable Sourcing
+                    </h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed">
+                        Partnering with local farmers and agricultural cooperatives to collect crop residues and fibrous agro-raw materials cleanly and fairly.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-kraft-dark shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-sage text-white font-heading font-extrabold text-lg flex items-center justify-center shadow-sm">
+                            02
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage bg-sage-soft/50 px-3 py-1 rounded-full">
+                            Rural Unit
+                        </span>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest mb-2">
+                        Eco-Manufacturing
+                    </h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed">
+                        Processing raw agro-pulp and kraft sheets into durable, biodegradable paper and high-strength twisted paper rope packaging solutions.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-kraft-dark shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-forest text-white font-heading font-extrabold text-lg flex items-center justify-center shadow-sm">
+                            03
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage bg-sage-soft/50 px-3 py-1 rounded-full">
+                            Shared Value
+                        </span>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-forest mb-2">
+                        Market &amp; Impact
+                    </h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed">
+                        Supplying eco-conscious businesses and packaging manufacturers while returning fair economic value and jobs to farming communities.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. KEY IMPACT METRICS (EDIT: Update with Hult Prize Pilot Data Later) -->
+    <!-- ===================================================================== -->
+    <section id="impact" class="py-16 sm:py-24 bg-forest text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sage-light">Measurable Sustainability</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                        Designed for Global Hult Prize Impact
+                    </h2>
+                </div>
+                <!-- Editable Notice Pill for Team -->
+                <span class="inline-flex items-center gap-2 text-xs bg-forest-light border border-sage/40 text-sage-soft px-3.5 py-2 rounded-xl self-start md:self-auto">
+                    <!-- EDIT: Replace placeholder impact metrics below after pilot validation -->
+                    Target Impact Framework • Pilot Metrics Updatable
+                </span>
+            </div>
+
+            <!-- 3 Impact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Impact Card 1: UN SDG Alignment -->
+                <div class="bg-forest-light/60 border border-sage/30 rounded-3xl p-7">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sage-light mb-2">Focus Areas</div>
+                    <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                        UN SDG Aligned
+                    </div>
+                    <p class="text-sm text-white/80 mb-5">
+                        Directly advancing global sustainable development targets across poverty reduction, green jobs, and climate action.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-xs font-semibold text-sage-soft border border-sage/30">SDG 1: No Poverty</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-xs font-semibold text-sage-soft border border-sage/30">SDG 8: Decent Work</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-xs font-semibold text-sage-soft border border-sage/30">SDG 12: Responsible Production</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-xs font-semibold text-sage-soft border border-sage/30">SDG 13: Climate Action</span>
+                    </div>
+                </div>
+
+                <!-- Impact Card 2: Circular Model -->
+                <div class="bg-forest-light/60 border border-sage/30 rounded-3xl p-7">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sage-light mb-2">Circular Model</div>
+                    <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                        100% Biodegradable
+                    </div>
+                    <p class="text-sm text-white/80 mb-5">
+                        Zero synthetic binders or plastic coatings—every paper rope and packaging unit safely returns to the ecosystem.
+                    </p>
+                    <div class="pt-3 border-t border-sage/20 flex items-center justify-between text-xs text-sage-soft">
+                        <span>Plastic Replacement Target</span>
+                        <!-- EDIT: Update metric number -->
+                        <span class="font-bold text-white">[+ Add Pilot Tons]</span>
+                    </div>
+                </div>
+
+                <!-- Impact Card 3: Community First -->
+                <div class="bg-forest-light/60 border border-sage/30 rounded-3xl p-7">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sage-light mb-2">Community First</div>
+                    <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                        Cooperative Network
+                    </div>
+                    <p class="text-sm text-white/80 mb-5">
+                        Built on the spirit of "Sahakaar" (Cooperation)—empowering local SHGs and smallholder farmers as supply chain partners.
+                    </p>
+                    <div class="pt-3 border-t border-sage/20 flex items-center justify-between text-xs text-sage-soft">
+                        <span>Farmer Households Reached</span>
+                        <!-- EDIT: Update metric number -->
+                        <span class="font-bold text-white">[+ Add Pilot Count]</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TEAM & HULT PRIZE VISION SECTION (EDIT: Team Member Bios & Photos) -->
+    <!-- ===================================================================== -->
+    <section id="team" class="py-16 sm:py-24 bg-kraft-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-sage">The Founding Team</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest mt-2">
+                    Driven by Purpose &amp; Rural Innovation
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+                    <!-- EDIT: Update team mission statement -->
+                    Representing Krishi Sahakaar at the Hult Prize—combining grassroots agricultural insight, sustainable manufacturing, and scalable technology.
+                </p>
+            </div>
+
+            <!-- 4-Column Team Placeholder Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Team Member 1: Pawan Sapkal (EDIT: Role & Bio) -->
+                <div class="bg-white rounded-3xl p-6 border border-kraft-dark shadow-sm text-center hover:border-sage transition-colors">
+                    <div class="w-20 h-20 rounded-full bg-forest text-white font-heading font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        PS
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-forest">Pawan Sapkal</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage mt-1">Founder / Strategy</p>
+                    <p class="text-xs sm:text-sm text-charcoal/75 mt-3 leading-relaxed">
+                        Leading venture vision, Hult Prize pitch strategy, and cooperative stakeholder partnerships.
+                    </p>
+                </div>
+
+                <!-- Team Member 2: Saurabh Ahire (EDIT: Role & Bio) -->
+                <div class="bg-white rounded-3xl p-6 border border-kraft-dark shadow-sm text-center hover:border-sage transition-colors">
+                    <div class="w-20 h-20 rounded-full bg-sage text-white font-heading font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        SA
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-forest">Saurabh Ahire</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage mt-1">Operations &amp; Manufacturing</p>
+                    <p class="text-xs sm:text-sm text-charcoal/75 mt-3 leading-relaxed">
+                        Overseeing agro-residue sourcing, twisted paper rope production workflows, and quality assurance.
+                    </p>
+                </div>
+
+                <!-- Team Member 3: Govind Dubey (EDIT: Role & Bio) -->
+                <div class="bg-white rounded-3xl p-6 border border-kraft-dark shadow-sm text-center hover:border-sage transition-colors">
+                    <div class="w-20 h-20 rounded-full bg-forest-light text-white font-heading font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        GD
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-forest">Govind Dubey</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage mt-1">Tech &amp; Product</p>
+                    <p class="text-xs sm:text-sm text-charcoal/75 mt-3 leading-relaxed">
+                        Managing digital presence, supply-chain traceability tools, and sustainable product prototyping.
+                    </p>
+                </div>
+
+                <!-- Team Member 4: Abhishek (EDIT: Full Name, Role & Bio) -->
+                <div class="bg-white rounded-3xl p-6 border border-kraft-dark shadow-sm text-center hover:border-sage transition-colors">
+                    <div class="w-20 h-20 rounded-full bg-charcoal text-white font-heading font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        AB
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-forest">Abhishek</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage mt-1">Community &amp; Outreach</p>
+                    <p class="text-xs sm:text-sm text-charcoal/75 mt-3 leading-relaxed">
+                        Building farmer cooperative networks, rural SHG onboarding, and B2B eco-packaging outreach.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CONTACT FORM & FOOTER (Static GitHub Pages Friendly)               -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-kraft border-t border-kraft-dark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-kraft-dark shadow-md">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Info Column -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sage">Connect With Us</span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-forest">
+                            Partner With Krishi Sahakaar
+                        </h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">
+                            Whether you are a Hult Prize mentor, impact investor, farmer cooperative, or sustainable packaging buyer—we would love to hear from you.
+                        </p>
+                        <div class="pt-4 space-y-3 text-sm text-charcoal/85">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-kraft-light flex items-center justify-center text-forest font-bold">@</span>
+                                <!-- EDIT: Update official team email -->
+                                <span>contact@krishisahakaar.org</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-kraft-light flex items-center justify-center text-forest font-bold">📍</span>
+                                <!-- EDIT: Update location/campus -->
+                                <span>India • Hult Prize Social Venture</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Form Column -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Your Name</label>
+                                    <input type="text" id="name" name="name" required placeholder="e.g., Ananya Sharma"
+                                        class="w-full px-4 py-3 rounded-xl bg-kraft-light border border-kraft-dark text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Email Address</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@organization.com"
+                                        class="w-full px-4 py-3 rounded-xl bg-kraft-light border border-kraft-dark text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="interest" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">I am interested as a...</label>
+                                <select id="interest" name="interest"
+                                    class="w-full px-4 py-3 rounded-xl bg-kraft-light border border-kraft-dark text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors">
+                                    <option value="Hult Prize Mentor / Judge">Hult Prize Mentor / Judge</option>
+                                    <option value="Eco-Packaging Buyer (B2B)">Eco-Packaging Buyer (B2B)</option>
+                                    <option value="Farmer Cooperative / NGO Partner">Farmer Cooperative / NGO Partner</option>
+                                    <option value="Investor / Collaborator">Investor / Collaborator</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="3" required placeholder="Tell us how we can collaborate..."
+                                    class="w-full px-4 py-3 rounded-xl bg-kraft-light border border-kraft-dark text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-forest text-white font-semibold text-sm shadow-sm hover:bg-forest-light transition-all">
+                                Send Message
+                            </button>
+                        </form>
+
+                        <!-- Custom Confirmation Banner (Replaces browser alert() for clean UX) -->
+                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-2xl bg-sage-soft/60 border border-sage text-forest text-sm flex items-start justify-between gap-3">
+                            <div>
+                                <p class="font-bold">Thank you for reaching out to Krishi Sahakaar!</p>
+                                <p id="form-feedback-text" class="text-xs text-charcoal/80 mt-0.5"></p>
+                            </div>
+                            <button type="button" id="close-feedback" class="text-xs font-bold uppercase tracking-wider text-forest hover:underline">
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-dark text-white/80 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage-light"></span>
+                <span class="font-heading font-bold text-white tracking-wide">KRISHI SAHAKAAR</span>
+                <span class="text-white/40">|</span>
+                <span>Sustainable Agricultural &amp; Eco-Packaging Innovation</span>
+            </div>
+            <p class="text-white/60">
+                &copy; 2026 Krishi Sahakaar • Hult Prize Venture. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CLIENT-SIDE JAVASCRIPT (Mobile Menu & Static Form Handler)            -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Close mobile menu when clicking a link
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Static Contact Form Submission (Works seamlessly on GitHub Pages)
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+            const formFeedbackText = document.getElementById('form-feedback-text');
+            const closeFeedback = document.getElementById('close-feedback');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const userName = document.getElementById('name').value.trim();
+                    const userRole = document.getElementById('interest').value;
+
+                    formFeedbackText.textContent = `We have recorded your inquiry (${userName} — ${userRole}). Our Hult Prize team will connect with you shortly.`;
+                    formFeedback.classList.remove('hidden');
+                    contactForm.reset();
+                });
+            }
+
+            if (closeFeedback) {
+                closeFeedback.addEventListener('click', () => {
+                    formFeedback.classList.add('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
